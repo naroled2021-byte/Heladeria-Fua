@@ -12,6 +12,10 @@ import {
   PROMOTION_TYPE,
   NOTIFICATION_TYPE,
 } from "../lib/constants";
+import { assertNotLaReinaDatabase } from "../lib/db-guard";
+
+// El seed BORRA todas las tablas: nunca debe correr contra la base de La Reina.
+assertNotLaReinaDatabase();
 
 const db = new PrismaClient();
 
