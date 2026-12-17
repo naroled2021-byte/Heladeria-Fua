@@ -22,7 +22,7 @@ export default async function StockPage() {
       <div>
         <h1 className="text-2xl font-semibold">Stock</h1>
         <p className="text-sm text-muted-foreground">
-          Inventario de La Reina Helados — {items.length} ítems
+          Inventario de Heladería FUUA — {items.length} ítems
         </p>
       </div>
 

@@ -312,7 +312,7 @@ export function TicketView({
               <>
                 <div className="overflow-x-auto rounded-xl border bg-white p-2">
                   <div className="mx-auto flex w-max flex-col gap-2 p-2 font-mono text-[12px] font-bold leading-tight tracking-tight text-black">
-                    <ReceiptBody ticket={ticket} settings={settings} logoSrc="/logo2.png" />
+                    <ReceiptBody ticket={ticket} settings={settings} logoSrc="/fuua-logo.png" />
                   </div>
                 </div>
 

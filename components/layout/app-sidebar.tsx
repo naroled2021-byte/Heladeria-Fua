@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Lock, ShieldAlert } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/nav";
 import { Badge } from "@/components/ui/badge";
+import { BRAND } from "@/lib/brand";
 import {
   Sidebar,
   SidebarContent,
@@ -23,20 +24,20 @@ export function AppSidebar({ permissions }: { permissions: string[] }) {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <div className="flex items-center gap-2 px-2 py-1.5">
-          <div className="size-9 shrink-0 overflow-hidden rounded-2xl">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo2.png" alt="La Reina Helados" className="size-full object-contain" />
-          </div>
-          <div className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
-            <span className="font-semibold text-sm">La Reina Helados</span>
-            <span className="text-xs text-muted-foreground">Panel de gestión</span>
-          </div>
+        {/* Logo grande con la barra abierta; ícono chico cuando se colapsa */}
+        <div className="flex flex-col items-center gap-0.5 px-2 pt-2 pb-1 group-data-[collapsible=icon]:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={BRAND.logo} alt={BRAND.name} className="h-20 w-auto object-contain drop-shadow-md" />
+          <span className="text-xs font-medium text-sidebar-foreground/85">Panel de gestión</span>
+        </div>
+        <div className="hidden size-8 overflow-hidden rounded-xl bg-white/15 group-data-[collapsible=icon]:block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={BRAND.logo} alt={BRAND.name} className="size-full object-contain" />
         </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Módulos</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-sidebar-foreground/75">Módulos</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {NAV_ITEMS.map((item) => {
@@ -67,6 +68,7 @@ export function AppSidebar({ permissions }: { permissions: string[] }) {
                         render={<Link href={item.href} />}
                         isActive={isActive}
                         tooltip={item.label}
+                        className="font-medium hover:bg-white/15 hover:text-white data-active:bg-white data-active:font-semibold data-active:text-sidebar-accent-foreground data-active:shadow-sm"
                       >
                         {content}
                       </SidebarMenuButton>

@@ -15,7 +15,7 @@ export default async function SaboresPage() {
       <div>
         <h1 className="text-2xl font-semibold">Sabores</h1>
         <p className="text-sm text-muted-foreground">
-          Catálogo de sabores de La Reina Helados — {flavors.length} sabores
+          Catálogo de sabores de Heladería FUUA — {flavors.length} sabores
         </p>
       </div>
 

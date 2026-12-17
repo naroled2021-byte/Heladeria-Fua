@@ -18,7 +18,7 @@ export default async function ProductosPage() {
       <div>
         <h1 className="text-2xl font-semibold">Productos</h1>
         <p className="text-sm text-muted-foreground">
-          Catálogo de productos de La Reina Helados — {products.length} productos
+          Catálogo de productos de Heladería FUUA — {products.length} productos
         </p>
       </div>
 

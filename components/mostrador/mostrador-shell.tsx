@@ -13,17 +13,16 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { AdminAccessDialog } from "@/components/mostrador/admin-access-dialog";
 import { logoutAction } from "@/lib/actions/auth-actions";
+import { BRAND } from "@/lib/brand";
 
 export function MostradorShell({ userName, children }: { userName: string; children: React.ReactNode }) {
   const [adminAccessOpen, setAdminAccessOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen flex-col bg-muted/30">
-      <header className="sticky top-0 z-40 flex items-center gap-2 bg-primary px-4 py-3 text-primary-foreground shadow-sm">
-        <div className="size-8 shrink-0 overflow-hidden rounded-xl">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo2.png" alt="La Reina Helados" className="size-full object-contain" />
-        </div>
+      <header className="sticky top-0 z-40 flex items-center gap-2 bg-gradient-to-r from-[#e6176d] to-[#b8105a] px-4 py-3 text-white shadow-md">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={BRAND.logo} alt={BRAND.name} className="h-9 w-auto shrink-0 object-contain" />
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-base font-semibold leading-tight">Artículos</h1>
           <p className="truncate text-[11px] text-primary-foreground/80">{userName}</p>

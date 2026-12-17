@@ -1,13 +1,16 @@
+// Los colores elegidos en Configuración > Apariencia pisan los de globals.css.
+// La barra lateral no se toca: es fucsia de marca, con texto e ítem activo en blanco.
+// En modo oscuro solo se aplica el color principal: secundario y acento suelen ser tonos
+// claros, y sobre fondo oscuro dejarían texto ilegible.
 export function buildThemeStyleTag(theme: { primaryColor: string; secondaryColor: string; accentColor: string }) {
-  const vars = `
+  const primary = `
     --primary: ${theme.primaryColor};
     --ring: ${theme.primaryColor};
-    --sidebar-primary: ${theme.primaryColor};
-    --sidebar-ring: ${theme.primaryColor};
-    --secondary: ${theme.secondaryColor};
-    --accent: ${theme.accentColor};
-    --sidebar-accent: ${theme.accentColor};
     --chart-1: ${theme.primaryColor};
   `;
-  return `:root { ${vars} } .dark { ${vars} }`;
+  const light = `
+    --secondary: ${theme.secondaryColor};
+    --accent: ${theme.accentColor};
+  `;
+  return `:root { ${primary} ${light} } .dark { ${primary} }`;
 }

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const flavorCategoryValues = ["crema", "agua", "especial"] as const;
+export const flavorCategoryValues = ["crema", "chocolate", "dulce_de_leche", "agua", "especial"] as const;
 
 export const flavorSchema = z.object({
   name: z.string().trim().min(2, "El nombre es muy corto").max(60),

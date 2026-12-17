@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,85 +49,90 @@
 }
 
 :root {
-  /* Paleta de marca — editable a futuro desde Configuración */
-  --brand-rose: #f6a9c6;
-  --brand-turquoise: #7fd9d4;
-  --brand-mint: #a3e6c4;
-  --brand-lavender: #c3b3f0;
-  --brand-cream: #fdf3e7;
+  /* Paleta de marca FUUA (tomada del cartel "Nuestros sabores") */
+  --brand-pink: #e6176d; /* fucsia principal */
+  --brand-raspberry: #a8124f; /* frambuesa oscuro: chorreado, barras */
+  --brand-blush: #ffe1ed; /* rosa claro: pastillas y hover */
+  --brand-cream: #fff3e2; /* crema de las letras FUUA */
+  --brand-caramel: #e2963f; /* dulce de leche */
+  --brand-choco: #6e3b29; /* chocolate */
 
-  --background: #fffbf7;
-  --foreground: #322b38;
+  --background: #fff6fa;
+  --foreground: #3a1424;
   --card: #ffffff;
-  --card-foreground: #322b38;
+  --card-foreground: #3a1424;
   --popover: #ffffff;
-  --popover-foreground: #322b38;
-  --primary: #ee7fac;
+  --popover-foreground: #3a1424;
+  --primary: #d6126a;
   --primary-foreground: #ffffff;
-  --secondary: var(--brand-turquoise);
-  --secondary-foreground: #1c3a38;
-  --muted: var(--brand-cream);
-  --muted-foreground: #7a7080;
-  --accent: var(--brand-lavender);
-  --accent-foreground: #2e2650;
+  --secondary: var(--brand-blush);
+  --secondary-foreground: #9c1048;
+  --muted: #fdeef4;
+  --muted-foreground: #85566a;
+  --accent: var(--brand-blush);
+  --accent-foreground: #9c1048;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #f0e2ea;
-  --input: #f0e2ea;
-  --ring: var(--brand-rose);
-  --chart-1: var(--brand-rose);
-  --chart-2: var(--brand-turquoise);
-  --chart-3: var(--brand-lavender);
-  --chart-4: var(--brand-mint);
-  --chart-5: #f0b86e;
+  --border: #f6d2e1;
+  --input: #f3c6d9;
+  --ring: var(--brand-pink);
+  --chart-1: #d6126a;
+  --chart-2: var(--brand-caramel);
+  --chart-3: var(--brand-choco);
+  --chart-4: #f07baa;
+  --chart-5: #9c1048;
   --radius: 1rem;
-  --sidebar: #fff5f9;
-  --sidebar-foreground: #322b38;
-  --sidebar-primary: #ee7fac;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--brand-lavender);
-  --sidebar-accent-foreground: #2e2650;
-  --sidebar-border: #f0e2ea;
-  --sidebar-ring: var(--brand-rose);
+  /* Barra lateral fucsia como el cartel, con el ítem activo en blanco */
+  --sidebar: #c40f5c;
+  --sidebar-gradient: linear-gradient(180deg, #e6176d 0%, #c40f5c 55%, #a8124f 100%);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #c40f5c;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #c40f5c;
+  --sidebar-border: rgba(255, 255, 255, 0.22);
+  --sidebar-ring: #ffffff;
 }
 
 .dark {
-  --brand-rose: #f49ac1;
-  --brand-turquoise: #6bcac5;
-  --brand-mint: #8fd6b0;
-  --brand-lavender: #b2a0e8;
-  --brand-cream: #3a3340;
+  --brand-pink: #f2478c;
+  --brand-raspberry: #7a0d3a;
+  --brand-blush: #4a1630;
+  --brand-cream: #3a1d2a;
+  --brand-caramel: #e8a45a;
+  --brand-choco: #b07a5f;
 
-  --background: #211d26;
-  --foreground: #f3ecf7;
-  --card: #2a2530;
-  --card-foreground: #f3ecf7;
-  --popover: #2a2530;
-  --popover-foreground: #f3ecf7;
-  --primary: var(--brand-rose);
-  --primary-foreground: #2a1420;
-  --secondary: #2d3e3f;
-  --secondary-foreground: var(--brand-turquoise);
-  --muted: #322c39;
-  --muted-foreground: #b3a8bd;
-  --accent: #362f52;
-  --accent-foreground: var(--brand-lavender);
+  --background: #1e0d16;
+  --foreground: #fbe9f1;
+  --card: #2a1520;
+  --card-foreground: #fbe9f1;
+  --popover: #2a1520;
+  --popover-foreground: #fbe9f1;
+  --primary: var(--brand-pink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-blush);
+  --secondary-foreground: #ffc2da;
+  --muted: #331a27;
+  --muted-foreground: #d3a9bb;
+  --accent: var(--brand-blush);
+  --accent-foreground: #ffc2da;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: var(--brand-rose);
-  --chart-1: var(--brand-rose);
-  --chart-2: var(--brand-turquoise);
-  --chart-3: var(--brand-lavender);
-  --chart-4: var(--brand-mint);
-  --chart-5: #e0a85f;
-  --sidebar: #241f2a;
-  --sidebar-foreground: #f3ecf7;
-  --sidebar-primary: var(--brand-rose);
-  --sidebar-primary-foreground: #2a1420;
-  --sidebar-accent: #362f52;
-  --sidebar-accent-foreground: var(--brand-lavender);
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: var(--brand-rose);
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: var(--brand-pink);
+  --chart-1: var(--brand-pink);
+  --chart-2: var(--brand-caramel);
+  --chart-3: var(--brand-choco);
+  --chart-4: #ff9cc3;
+  --chart-5: #c2185b;
+  --sidebar: #6a0c34;
+  --sidebar-gradient: linear-gradient(180deg, #8f0f45 0%, #6a0c34 60%, #4d0a27 100%);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #8f0f45;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #8f0f45;
+  --sidebar-border: rgba(255, 255, 255, 0.15);
+  --sidebar-ring: #ffffff;
 }
 
 @layer base {
@@ -140,6 +145,32 @@
   html {
     @apply font-sans;
   }
+  /* Títulos con letra redondeada y gruesa, como el cartel de FUUA */
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Barra lateral con degradé fucsia (bg-sidebar solo admite un color liso) */
+[data-slot="sidebar-inner"],
+[data-slot="sidebar"][data-mobile="true"] {
+  background-image: var(--sidebar-gradient);
+}
+
+/* Chorreado de helado, como el borde superior del cartel. Uso: class="fuua-drip" en un
+   contenedor con position: relative. */
+.fuua-drip::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 56px;
+  pointer-events: none;
+  background-color: var(--brand-raspberry);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56'%3E%3Cpath d='M0 0H240V18C226 18 223 46 206 46C190 46 190 18 172 18C160 18 158 32 146 32C134 32 134 18 120 18C104 18 102 54 84 54C66 54 66 18 50 18C38 18 36 30 26 30C14 30 14 18 0 18Z'/%3E%3C/svg%3E")
+    repeat-x top left / 240px 56px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56'%3E%3Cpath d='M0 0H240V18C226 18 223 46 206 46C190 46 190 18 172 18C160 18 158 32 146 32C134 32 134 18 120 18C104 18 102 54 84 54C66 54 66 18 50 18C38 18 36 30 26 30C14 30 14 18 0 18Z'/%3E%3C/svg%3E")
+    repeat-x top left / 240px 56px;
 }
 
 @media print {

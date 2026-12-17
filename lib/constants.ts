@@ -288,6 +288,8 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
 
 export const FLAVOR_CATEGORY_LABEL: Record<string, string> = {
   crema: "Crema",
+  chocolate: "Chocolate",
+  dulce_de_leche: "Dulce de leche",
   agua: "Agua",
   especial: "Especial",
 };

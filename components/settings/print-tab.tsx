@@ -45,7 +45,7 @@ export function PrintTab({ settingsMap }: { settingsMap: Record<string, string> 
   const [test, setTest] = useState<{ copies: number; nonce: number } | null>(null);
 
   const testSettings: TicketSettings = {
-    businessName: settingsMap["business.name"] || "La Reina Helados",
+    businessName: settingsMap["business.name"] || "Heladería FUUA",
     address: settingsMap["business.address"] || "",
     phone: settingsMap["business.phone"] || "",
     ticketHeader: form.ticketHeader,
@@ -80,7 +80,7 @@ export function PrintTab({ settingsMap }: { settingsMap: Record<string, string> 
           rows={2}
           value={form.ticketHeader}
           onChange={(e) => setForm((f) => ({ ...f, ticketHeader: e.target.value }))}
-          placeholder="Ej: La Reina Helados - CUIT 30-12345678-9"
+          placeholder="Ej: Heladería FUUA - CUIT 30-12345678-9"
         />
       </div>
 

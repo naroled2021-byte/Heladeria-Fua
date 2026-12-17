@@ -12,7 +12,7 @@ export default async function ClientesPage() {
       <div>
         <h1 className="text-2xl font-semibold">Clientes</h1>
         <p className="text-sm text-muted-foreground">
-          Base de clientes de La Reina Helados — {customers.length} clientes
+          Base de clientes de Heladería FUUA — {customers.length} clientes
         </p>
       </div>
 

@@ -1,9 +1,9 @@
 import { db } from "@/lib/db";
 
 export const DEFAULT_THEME = {
-  primaryColor: "#EE7FAC",
-  secondaryColor: "#8FE3E0",
-  accentColor: "#C3B3F0",
+  primaryColor: "#D6126A",
+  secondaryColor: "#FFE1ED",
+  accentColor: "#FFE1ED",
 };
 
 export async function getThemeSettings() {
@@ -36,7 +36,7 @@ export async function getTicketSettings() {
   });
   const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   return {
-    businessName: map["business.name"] || "La Reina Helados",
+    businessName: map["business.name"] || "Heladería FUUA",
     address: map["business.address"] || "",
     phone: map["business.phone"] || "",
     ticketHeader: map["print.ticketHeader"] || "",

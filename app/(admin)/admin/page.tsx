@@ -28,7 +28,7 @@ export default async function DashboardPage() {
     <div className="flex flex-col gap-6 pb-8">
       <div>
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground">Resumen en tiempo real de La Reina Helados</p>
+        <p className="text-sm text-muted-foreground">Resumen en tiempo real de Heladería FUUA</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">

@@ -13,7 +13,7 @@ export const generalSettingsSchema = z.object({
 const hexColor = z
   .string()
   .trim()
-  .regex(/^#[0-9a-fA-F]{6}$/, "Usá un color hex válido (ej. #EE7FAC)");
+  .regex(/^#[0-9a-fA-F]{6}$/, "Usá un color hex válido (ej. #D6126A)");
 
 export const themeSettingsSchema = z.object({
   primaryColor: hexColor,

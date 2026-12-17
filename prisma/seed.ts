@@ -13,6 +13,7 @@ import {
   NOTIFICATION_TYPE,
 } from "../lib/constants";
 import { assertNotLaReinaDatabase } from "../lib/db-guard";
+import { FUUA_FLAVORS } from "../lib/fuua-flavors";
 
 // El seed BORRA todas las tablas: nunca debe correr contra la base de La Reina.
 assertNotLaReinaDatabase();
@@ -162,28 +163,8 @@ async function main() {
 
   // ---------- Sabores ----------
   console.log("Creando sabores...");
-  const flavorDefs: { name: string; category: string; popular?: boolean }[] = [
-    { name: "Dulce de leche", category: "crema", popular: true },
-    { name: "Chocolate", category: "crema", popular: true },
-    { name: "Frutilla", category: "agua", popular: true },
-    { name: "Vainilla", category: "crema" },
-    { name: "Limón", category: "agua" },
-    { name: "Menta granizada", category: "crema", popular: true },
-    { name: "Cookies", category: "crema" },
-    { name: "Pistacho", category: "crema" },
-    { name: "Crema americana", category: "crema" },
-    { name: "Frutos del bosque", category: "agua" },
-    { name: "Banana split", category: "crema" },
-    { name: "Coco", category: "crema" },
-    { name: "Maracuyá", category: "agua" },
-    { name: "Chocolate amargo", category: "crema" },
-    { name: "Dulce de leche granizado", category: "crema", popular: true },
-    { name: "Marroc", category: "crema" },
-    { name: "Sambayón", category: "crema" },
-    { name: "Mascarpone", category: "crema" },
-    { name: "Chocolate blanco", category: "crema" },
-    { name: "Naranja", category: "agua" },
-  ];
+  // Sabores reales de FUUA (lib/fuua-flavors.ts)
+  const flavorDefs: { name: string; category: string; popular?: boolean }[] = FUUA_FLAVORS;
 
   const flavors: { id: string; name: string }[] = [];
   for (const f of flavorDefs) {
@@ -334,12 +315,12 @@ async function main() {
   // ---------- Configuración general ----------
   console.log("Creando configuración...");
   const settings: [string, string, string][] = [
-    ["business.name", "La Reina Helados", "general"],
+    ["business.name", "Heladería FUUA", "general"],
     ["business.currency", "ARS", "general"],
     ["business.taxRate", "21", "general"],
-    ["theme.primaryColor", "#F7A8C4", "appearance"],
-    ["theme.secondaryColor", "#8FE3E0", "appearance"],
-    ["theme.accentColor", "#B9A8F7", "appearance"],
+    ["theme.primaryColor", "#D6126A", "appearance"],
+    ["theme.secondaryColor", "#FFE1ED", "appearance"],
+    ["theme.accentColor", "#FFE1ED", "appearance"],
   ];
   for (const [key, value, group] of settings) {
     await db.setting.create({ data: { key, value, group } });
