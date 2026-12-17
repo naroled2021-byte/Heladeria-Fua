@@ -119,30 +119,39 @@ export function IceCreamOrderPanel({
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 xl:grid-cols-5">
               {filteredFlavors.map((flavor) => {
                 const isSelected = selected.includes(flavor.id);
+                // Las fichas del cartel de FUUA (public/sabores/) ya traen el nombre impreso en
+                // su etiqueta de color: ahí no se superpone el nombre para no repetirlo.
+                const hasPrintedLabel = !!flavor.imageUrl?.startsWith("/sabores/");
                 return (
                   <button
                     key={flavor.id}
                     type="button"
                     onClick={() => toggleFlavor(flavor.id)}
+                    title={flavor.name}
                     className={cn(
-                      "group relative flex aspect-square flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl border text-center transition-colors",
-                      isSelected ? "border-primary ring-2 ring-primary" : "hover:border-primary"
+                      "group relative flex aspect-[5/4] flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl text-center shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+                      isSelected ? "ring-4 ring-primary ring-offset-2 ring-offset-background" : ""
                     )}
                   >
                     {flavor.imageUrl ? (
                       <div className="relative size-full">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={flavor.imageUrl} alt="" className="size-full object-cover" />
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1.5 pt-4 pb-1.5">
-                          <span className="line-clamp-2 text-xs font-medium leading-tight text-white">
-                            {flavor.name}
-                          </span>
-                        </div>
+                        <img src={flavor.imageUrl} alt={flavor.name} className="size-full object-cover" />
+                        {!hasPrintedLabel && (
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1.5 pt-4 pb-1.5">
+                            <span className="line-clamp-2 text-xs font-medium leading-tight text-white">
+                              {flavor.name}
+                            </span>
+                          </div>
+                        )}
                       </div>
                     ) : (
-                      <div className="flex size-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-primary/15 to-accent/25 p-2">
-                        <IceCreamCone className="size-7 text-primary" strokeWidth={1.5} />
-                        <span className="line-clamp-2 text-xs font-medium leading-tight">{flavor.name}</span>
+                      // Sin foto: ficha al estilo del cartel (fondo de color y nombre en etiqueta)
+                      <div className="flex size-full flex-col items-center justify-center gap-1 bg-gradient-to-br from-[#ff6fa8] via-[#f31278] to-[#c90a57] p-1.5">
+                        <IceCreamCone className="size-6 shrink-0 text-white/95 drop-shadow" strokeWidth={1.6} />
+                        <span className="font-heading w-full rounded-xl bg-white/95 px-1.5 py-0.5 text-[11px] font-bold leading-[1.1] text-[#b3105a] shadow">
+                          {flavor.name}
+                        </span>
                       </div>
                     )}
                     {flavor.popular && !isSelected && (
