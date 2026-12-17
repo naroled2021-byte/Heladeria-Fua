@@ -14,6 +14,7 @@ import {
 } from "../lib/constants";
 import { assertNotLaReinaDatabase } from "../lib/db-guard";
 import { FUUA_FLAVORS } from "../lib/fuua-flavors";
+import { FUUA_CATEGORIES, FUUA_PRODUCTS } from "../lib/fuua-products";
 
 // El seed BORRA todas las tablas: nunca debe correr contra la base de La Reina.
 assertNotLaReinaDatabase();
@@ -142,18 +143,8 @@ async function main() {
 
   // ---------- Categorías ----------
   console.log("Creando categorías...");
-  const categoryNames = [
-    "Helado",
-    "Vasitos",
-    "Cucuruchos",
-    "Palitos",
-    "Bombones",
-    "Tortas heladas",
-    "Postres",
-    "Combos",
-    "Bebidas",
-    "Otros",
-  ];
+  // Categorías de FUUA (lib/fuua-products.ts)
+  const categoryNames = [...FUUA_CATEGORIES, "Otros"];
   const categories: Record<string, { id: string }> = {};
   for (let i = 0; i < categoryNames.length; i++) {
     categories[categoryNames[i]] = await db.category.create({
@@ -235,23 +226,8 @@ async function main() {
 
   // ---------- Productos ----------
   console.log("Creando productos...");
-  const productDefs = [
-    { name: "Cucurucho 1 bocha", category: "Cucuruchos", price: 2500, allowsFlavors: true, maxFlavors: 1 },
-    { name: "Cucurucho 2 bochas", category: "Cucuruchos", price: 3500, allowsFlavors: true, maxFlavors: 2 },
-    { name: "Vasito 1 bocha", category: "Vasitos", price: 2200, allowsFlavors: true, maxFlavors: 1 },
-    { name: "Vasito 2 bochas", category: "Vasitos", price: 3200, allowsFlavors: true, maxFlavors: 2 },
-    { name: "Vasito 3 bochas", category: "Vasitos", price: 4200, allowsFlavors: true, maxFlavors: 3 },
-    { name: "Pote 1/4 kg", category: "Helado", price: 4800, allowsFlavors: true, maxFlavors: 2 },
-    { name: "Pote 1/2 kg", category: "Helado", price: 8500, allowsFlavors: true, maxFlavors: 3 },
-    { name: "Pote 1 kg", category: "Helado", price: 15500, allowsFlavors: true, maxFlavors: 4 },
-    { name: "Palito Bombón Helado", category: "Palitos", price: 2000 },
-    { name: "Bombón Suizo", category: "Bombones", price: 1800 },
-    { name: "Torta Helada Chica", category: "Tortas heladas", price: 12000, allowsFlavors: true, maxFlavors: 2 },
-    { name: "Torta Helada Grande", category: "Tortas heladas", price: 21000, allowsFlavors: true, maxFlavors: 3 },
-    { name: "Copa Postre Especial", category: "Postres", price: 5200 },
-    { name: "Combo Familiar (1kg + 4 conos)", category: "Combos", price: 19500, allowsFlavors: true, maxFlavors: 4 },
-    { name: "Agua mineral 500ml", category: "Bebidas", price: 1500 },
-  ];
+  // Productos de FUUA con precios de ejemplo (lib/fuua-products.ts)
+  const productDefs = FUUA_PRODUCTS.map((p) => ({ ...p, allowsFlavors: p.maxFlavors > 0 }));
   const products: { id: string; name: string; price: number; allowsFlavors: boolean }[] = [];
   for (const p of productDefs) {
     const prod = await db.product.create({
@@ -260,8 +236,9 @@ async function main() {
         categoryId: categories[p.category].id,
         price: p.price,
         cost: Math.round(p.price * 0.4),
-        allowsFlavors: !!p.allowsFlavors,
-        maxFlavors: p.maxFlavors ?? 0,
+        allowsFlavors: p.allowsFlavors,
+        maxFlavors: p.maxFlavors,
+        showInCounter: p.showInCounter,
       },
     });
     products.push(prod);
